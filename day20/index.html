@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Percentage Calculator</title>
+    <script>
+        function calculate(operation, totalMarks, obtainedMarks) {
+            switch (operation) {
+                case 'percentage':
+                    if (totalMarks === 0) {
+                        return `Total marks cannot be zero.`;
+                    }
+                    let percent = (obtainedMarks / totalMarks) * 100;
+                    return `You scored ${obtainedMarks} out of ${totalMarks}. Percentage: ${percent.toFixed(2)}%`;
+                default:
+                    return `Invalid operation.`;
+            }
+        }
+
+        function runCalculator() {
+            let total = parseFloat(prompt("Enter total marks:"));
+            let obtained = parseFloat(prompt("Enter obtained marks:"));
+            let result = calculate('percentage', total, obtained);
+            alert(result);
+        }
+    </script>
+</head>
+<body onload="runCalculator()">
+</body>
+</html>

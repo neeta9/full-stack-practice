@@ -1,0 +1,335 @@
+<!-- 1. What is JavaScript and how is it different from Java?
+
+JavaScript is a lightweight, interpreted scripting language primarily used to create dynamic content on websites.
+Java, on the other hand, is a compiled, object-oriented programming language used for building standalone applications, mobile apps (Android), and server-side applications.
+
+| Feature     | JavaScript               | Java                         |
+| ----------- | ------------------------ | ---------------------------- |
+| Platform    | Web (mainly)             | Cross-platform (web, mobile) |
+| Compilation | Interpreted (in browser) | Compiled (to bytecode)       |
+| Typing      | Dynamically typed        | Statically typed             |
+| Environment | Browser, Node.js         | JVM                          |
+
+
+2. What are the different data types in JavaScript?
+
+1.Primitive Types:
+
+String: "Hello"
+
+Number: 42, 3.14
+
+Boolean: true, false
+
+Undefined: A variable declared but not assigned.
+
+Null: Intentional absence of any value.
+
+Symbol: Unique and immutable primitive.
+
+BigInt: For large integers.
+
+2. Non-Primitive (Reference) Types:
+
+Object
+
+Array
+
+Function
+
+Date, Map, Set, etc.
+
+3. What is the difference between `let`, `const`, and `var`?
+
+🔸 var
+Scope: Function-scoped
+
+Hoisting: Yes, hoisted and initialized with undefined
+
+Reassignable:  Yes
+
+Redeclarable:  Yes (within the same scope)
+
+🔸 let
+Scope: Block-scoped ({} blocks like if, loops, etc.)
+
+Hoisting: Yes, but not initialized, so accessing before declaration gives an error
+
+Reassignable:  Yes
+
+Redeclarable:  No (within the same scope)
+
+🔸 const
+Scope: Block-scoped
+
+Hoisting: Yes, but not initialized (same as let)
+
+Reassignable:  No (you can't change its value)
+
+Redeclarable:  No
+
+
+4. What is hoisting in JavaScript?
+
+Hoisting is JavaScript's default behavior of moving declarations to the top of the current scope. Only declarations are hoisted, not initializations.
+
+Example:
+
+console.log(x); // undefined
+var x = 5;
+
+here var x is hoisted, but not its value 5.
+
+
+5. What is the difference between == and === operators in JavaScript?
+
+== is the loose equality operator: compares two values after type coercion.
+Example: '5' == 5 is true
+
+=== is the strict equality operator: compares both value and type.
+Example: '5' === 5 is false
+
+
+6. What is a closure in JavaScript?
+
+A closure is a function that remembers its lexical scope even when the function is executed outside that scope
+
+Example:
+
+function outer() {
+  let count = 0;
+  return function inner() {
+    count++;
+    console.log(count);
+  };
+}
+
+const counter = outer();
+counter(); // 1
+counter(); // 2
+
+
+
+7. The this Keyword in JavaScript
+The this keyword refers to the object that is executing the current function. Its value depends on how the function is called, not where it's defined.
+
+🔹 1. Global Scope
+
+examople:
+console.log(this); 
+In the global scope, this refers to the global object:
+
+
+
+🔹 2. Inside a Regular Function
+
+examople:
+function show() {
+  console.log(this);
+}
+show(); 
+In a regular function:
+
+Non-strict mode: this is the global object.
+
+Strict mode ('use strict'): this is undefined.
+
+🔹 3. Inside an Object Method
+
+examople:
+const user = {
+  name: "Amit",
+  greet() {
+    console.log(this.name);
+  }
+};
+user.greet(); // "Amit"
+
+Inside a method, this refers to the object that owns the method (user in this case).
+
+🔹 4. With Arrow Functions
+
+examople:
+const user = {
+  name: "Amit",
+  greet: () => {
+    console.log(this.name);
+  }
+};
+user.greet(); // undefined
+
+Arrow functions don’t have their own this. They inherit this from the surrounding (lexical) scope.
+
+
+const user = {
+  name: "Amit",
+  greet() {
+    const arrow = () => {
+      console.log(this.name);
+    };
+    arrow(); // "Amit"
+  }
+};
+user.greet();
+
+
+🔹 5. Event Listeners
+
+examople:
+element.addEventListener('click', function() {
+  console.log(this); // The element itself
+});
+
+element.addEventListener('click', () => {
+  console.log(this); // Inherited from surrounding scope
+});
+
+🔹 6. With call, apply, and bind
+We can manually set the value of this:
+
+
+function greet() {
+  console.log(this.name);
+}
+const person = { name: "Amit" };
+greet.call(person);  // "Amit"
+greet.apply(person); // "Amit"
+const bound = greet.bind(person);
+bound();             // "Amit"
+
+
+8. Promises in JavaScript & Asynchronous Programming
+A Promise is a built-in JavaScript object that represents a value that may be available now, later, or never (like after an asynchronous task).
+
+🔹 Basic Syntax
+
+examople:
+const promise = new Promise((resolve, reject) => {
+  // async operation
+  if (success) {
+    resolve(value); // fulfilled
+  } else {
+    reject(error);  // rejected
+  }
+});
+
+.......then() and .catch()......
+Used to handle the result of a promise:
+
+examople:
+fetchData()
+  .then(result => {
+    console.log("Success:", result);
+  })
+  .catch(error => {
+    console.log("Error:", error);
+  });
+.then() → Runs when the promise is fulfilled
+
+.catch() → Runs when the promise is rejected
+
+ .......Why Use Promises? – Solving Callback Hell........
+
+ Callback hell:
+
+Example:
+getData(function(result) {
+  processData(result, function(processed) {
+    saveData(processed, function(response) {
+      console.log("Done");
+    });
+  });
+});
+
+
+Promise version:
+
+Example
+getData()
+  .then(result => processData(result))
+  .then(processed => saveData(processed))
+  .then(() => console.log("Done"))
+  .catch(err => console.log("Error:", err));
+
+  
+Promises flatten the structure of nested async calls.
+
+Makes code cleaner and more readable.
+
+Promises can be chained and handled with a single catch. -->
+
+import React from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+function Navbar() {
+  return (
+    <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
+      <a className="navbar-brand" href="#">MyApp</a>
+      <div className="collapse navbar-collapse">
+        <ul className="navbar-nav ml-auto">
+          <li className="nav-item"><a className="nav-link" href="#">Home</a></li>
+          <li className="nav-item"><a className="nav-link" href="#">About</a></li>
+          <li className="nav-item"><a className="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
+function Card({ title, text, img }) {
+  return (
+    <div className="col-md-4 mb-4">
+      <div className="card h-100">
+        <img src={img} className="card-img-top" alt={title}/>
+        <div className="card-body">
+          <h5 className="card-title">{title}</h5>
+          <p className="card-text">{text}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-primary text-white text-center py-3 mt-5">
+      &copy; 2025 MyApp. All rights reserved.
+    </footer>
+  );
+}
+
+function App() {
+  const cards = [
+    {
+      title: "Card 1",
+      text: "This is the first card.",
+      img: "https://via.placeholder.com/300x150"
+    },
+    {
+      title: "Card 2",
+      text: "This is the second card.",
+      img: "https://via.placeholder.com/300x150"
+    },
+    {
+      title: "Card 3",
+      text: "This is the third card.",
+      img: "https://via.placeholder.com/300x150"
+    }
+  ];
+
+  return (
+    <div>
+      <Navbar />
+      <div className="container my-5">
+        <div className="row">
+          {cards.map((card, idx) => (
+            <Card key={idx} {...card} />
+          ))}
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

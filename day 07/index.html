@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google Classroom Navbar Clone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+  <!-- Navbar -->
+  <nav class="w-full bg-white border-b border-gray-300 flex items-center px-4 py-2 fixed top-0 left-0 z-10">
+    <button class="mr-3">
+      <span class="material-icons text-gray-600">menu</span>
+    </button>
+    <img src="https://ssl.gstatic.com/classroom/ic_product_classroom_48.png" alt="Classroom" class="w-8 h-8 mr-2  rounded-sm">
+    <span class="text-2xl font-normal text-gray-700 mr-auto">Classroom</span>
+    <button class="mx-3">
+      <span class="material-icons text-gray-600 text-2xl">add</span>
+    </button>
+    <button class="mx-1">
+      <span class="material-icons text-gray-600 text-2xl">apps</span>
+    </button>
+    <div class="w-9 h-9 rounded-full bg-purple-700 flex items-center justify-center text-white font-bold text-lg ml-3">N</div>
+  </nav>
+  <!-- Sidebar + Content -->
+  <div class="flex pt-14">
+    <!-- Sidebar -->
+    <aside class="w-[320px] bg-white border-r border-gray-300 min-h-screen flex flex-col py-4">
+      <div>
+        <button class="flex items-center w-full px-4 py-2 text-gray-900 bg-gray-100 rounded-full mb-1">
+          <span class="material-icons mr-4 text-gray-600">home</span>
+          Home
+        </button>
+        <button class="flex items-center w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-full mb-1">
+          <span class="material-icons mr-4 text-gray-600">calendar_today</span>
+          Calendar
+        </button>
+      </div>
+      <hr class="my-3">
+      <div class="px-4 py-1 text-xs text-gray-500 font-semibold uppercase flex items-center">
+        <span class="material-icons text-base mr-2">school</span> Enrolled
+      </div>
+      <button class="flex items-center w-full px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-full mb-1">
+        <span class="material-icons mr-4 text-gray-600">check_box</span>
+        To-do
+      </button>
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full mb-1">
+        <span class="bg-amber-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">M</span>
+        <div>
+          <div class="font-medium leading-tight">MERN - A ( Summer )</div>
+        </div>
+      </button>
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full mb-1">
+        <span class="bg-orange-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">L</span>
+        <div>
+          <div class="font-medium leading-tight">Linux Summer - 5 May 2025</div>
+        </div>
+      </button>
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full mb-1">
+        <span class="bg-amber-700 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">J</span>
+        <div>
+          <div class="font-medium leading-tight">JIET Gen-AI</div>
+          <div class="text-xs text-gray-500 leading-tight text-left">second year</div>
+        </div>
+      </button>
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full mb-1">
+        <span class="bg-blue-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold mr-4">X</span>
+        <div>
+          <div class="font-medium leading-tight">X. Information Technology</div>
+          <div class="text-xs text-gray-500 leading-tight text-left">B</div>
+        </div>
+      </button>
+      <hr class="my-3">
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full mb-1">
+        <span class="material-icons mr-4 text-gray-600">archive</span>
+        Archived classes
+      </button>
+      <button class="flex items-center w-full px-4 py-2 text-gray-900 hover:bg-gray-100 rounded-full">
+        <span class="material-icons mr-4 text-gray-600">settings</span>
+        Settings
+      </button>
+    </aside>
+    <!-- Main Content Placeholder -->
+    <main class="flex-1 bg-white p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
+          <div class="relative bg-orange-400 h-24 p-4 flex flex-col justify-end">
+            <div class="text-white text-xl font-semibold drop-shadow mb-2">MERN - A ( Summer )</div>
+            <div class="text-white text-sm font-medium">REGex Software</div>
+            <div class="absolute right-6 top-12">
+              <div class="bg-green-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl font-bold  shadow-lg">R</div>
+            </div>
+          </div>
+          <div class="h-32"></div>
+          <div class="flex border-t px-4 py-2 justify-end space-x-4">
+            <button>
+              <span class="material-icons text-gray-700">image</span>
+            </button>
+            <button>
+              <span class="material-icons text-gray-700">folder_open</span>
+            </button>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
+          <div class="relative bg-blue-500 h-24 p-4 flex flex-col justify-end">
+            <div class="text-white text-xl font-semibold drop-shadow mb-2">Linux Summer - 5 May 2025</div>
+            <div class="text-white text-sm font-medium">REGex Software</div>
+            <div class="absolute right-6 top-12">
+              <div class="bg-red-600 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-lg">L</div>
+            </div>
+          </div>
+          <div class="h-32"></div>
+          <div class="flex border-t px-4 py-2 justify-end space-x-4">
+            <button>
+              <span class="material-icons text-gray-700">image</span>
+            </button>
+            <button>
+              <span class="material-icons text-gray-700">folder_open</span>
+            </button>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
+          <div class="relative bg-purple-600 h-24 p-4 flex flex-col justify-end">
+            <div class="text-white text-xl font-semibold drop-shadow mb-2">JIET Gen-AI</div>
+            <div class="text-white text-sm font-medium">second year</div>
+            <div class="absolute right-6 top-12">
+              <div class="bg-blue-700 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl font-bold  shadow-lg">J</div>
+            </div>
+          </div>
+          <div class="h-32"></div>
+          <div class="flex border-t px-4 py-2 justify-end space-x-4">
+            <button>
+              <span class="material-icons text-gray-700">image</span>
+            </button>
+            <button>
+              <span class="material-icons text-gray-700">folder_open</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
